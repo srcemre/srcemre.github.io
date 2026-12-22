@@ -18,6 +18,7 @@ contacts:
       <div class="tilt">
         <div class="card">
           <article class="face front" aria-label="Galactic business card">
+            <svg class="passport-map" aria-hidden="true"><use href="#card-map"/></svg>
             <header class="mast">
               <svg class="logo" aria-hidden="true"><use href="#saturn"/></svg>
               <div class="heading">Galactic <span>Business Card</span></div>
@@ -66,8 +67,11 @@ contacts:
                   {{ contact.name }}
                 </a>
               {% endfor %}
+              <button type="button" class="flip"><svg aria-hidden="true"><use href="#turn"/></svg>Flip card</button>
             </nav>
           </article>
+
+          {% include passport.html %}
         </div>
       </div>
     </div>

@@ -2,14 +2,28 @@ import { createStarfield } from "./starfield.js";
 
 const sky = createStarfield(document.querySelector("#starfield"));
 const stage = document.querySelector(".stage");
+const front = stage.querySelector(".front");
+const back = stage.querySelector(".back");
+const caption = back.querySelector('[role="status"]');
+const returnAddress = caption.textContent;
 const motionToggle = document.querySelector(".motion");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let moving;
+let flipped = false;
+let touchStart;
+let captionTimer;
+let stampAnimations = [];
 
 function releaseTilt() {
   stage.classList.remove("tracking");
   stage.style.removeProperty("--pitch");
   stage.style.removeProperty("--yaw");
+  stage.style.removeProperty("--foil-angle");
+}
+
+function clearStampAnimations() {
+  for (const animation of stampAnimations) animation.cancel();
+  stampAnimations = [];
 }
 
 function setMotion(enabled) {
@@ -17,6 +31,7 @@ function setMotion(enabled) {
   document.body.classList.toggle("paused", !enabled);
   document.body.classList.toggle("motion-enabled", enabled);
   motionToggle.setAttribute("aria-label", enabled ? "Pause motion" : "Play motion");
+  clearStampAnimations();
   releaseTilt();
   sky.setMotion(enabled);
 }
@@ -38,6 +53,7 @@ function tilt(event) {
   stage.style.setProperty("--yaw", (x - 0.5) * 16 + "deg");
   stage.style.setProperty("--light-x", x * 100 + "%");
   stage.style.setProperty("--light-y", y * 100 + "%");
+  stage.style.setProperty("--foil-angle", 18 + (x - .5) * 170 + (y - .5) * 85 + "deg");
 }
 
 stage.addEventListener("pointermove", tilt);
@@ -47,6 +63,53 @@ window.addEventListener("pointermove", event => {
   sky.aim(2 * event.clientX / innerWidth - 1, 2 * event.clientY / innerHeight - 1);
 });
 document.addEventListener("pointerleave", () => sky.aim(0, 0));
+
+function flip(keyboard) {
+  flipped = !flipped;
+  const next = flipped ? back : front;
+  const previous = flipped ? front : back;
+  clearTimeout(captionTimer);
+  clearStampAnimations();
+  caption.textContent = returnAddress;
+  message.textContent = "";
+  releaseTilt();
+  stage.classList.toggle("flipped", flipped);
+  next.inert = false;
+  next.removeAttribute("aria-hidden");
+  if (keyboard) next.querySelector(".flip").focus({ preventScroll: true });
+  previous.inert = true;
+  previous.setAttribute("aria-hidden", "true");
+  sky.jump();
+}
+
+stage.querySelectorAll(".flip").forEach(button => {
+  button.addEventListener("click", event => flip(event.detail === 0));
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && flipped) flip(true);
+});
+
+// Leave pinch zoom and vertical gestures to the browser.
+stage.addEventListener("pointerdown", event => {
+  if (event.pointerType !== "touch") return;
+  touchStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  tilt(event);
+});
+stage.addEventListener("pointercancel", () => {
+  touchStart = null;
+  releaseTilt();
+  sky.aim(0, 0);
+});
+stage.addEventListener("pointerup", event => {
+  if (event.pointerType !== "touch") return;
+  releaseTilt();
+  sky.aim(0, 0);
+  if (!touchStart) return;
+  const dx = Math.abs(event.clientX - touchStart.x);
+  const dy = Math.abs(event.clientY - touchStart.y);
+  touchStart = null;
+  if (dx > 50 && dx > 1.5 * dy) flip(false);
+});
 
 // Repeated taps restart the same effect, including its dismissal timer.
 function reveal(button, target, className, duration) {
@@ -72,4 +135,69 @@ stage.querySelector(".expiry").addEventListener("click", () => {
   clearTimeout(expiryTimer);
   message.textContent = "Still valid in this timeline.";
   expiryTimer = setTimeout(() => { message.textContent = ""; }, 3200);
+});
+
+// The engraved curves are static. Only the foil and the card move.
+function engrave(group, center, rx, ry, angle) {
+  const ellipse = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+  ellipse.setAttribute("cx", center.x);
+  ellipse.setAttribute("cy", center.y);
+  ellipse.setAttribute("rx", rx);
+  ellipse.setAttribute("ry", ry);
+  ellipse.setAttribute("transform", `rotate(${angle} ${center.x} ${center.y})`);
+  group.append(ellipse);
+}
+
+const rosette = back.querySelector(".rosette");
+const orbits = document.querySelector("#card-map .orbits");
+for (let i = 0; i < 48; i++) {
+  engrave(rosette, { x: 150, y: 150 }, 103, 83, i * 3.75);
+  engrave(orbits, { x: 500, y: 300 }, 260 + i * 5.8, 99 + i * 2.2, -11 + 21 * Math.sin(i * .09));
+}
+
+const impressions = {
+  earth: {
+    text: "Visa approved. Please blend in.",
+    frames: ["scale(1)", "scale(1.23)", "scale(.91)", "scale(1.06)", "scale(1)"]
+  },
+  mars: {
+    text: "Denied. Too many bugs on board.",
+    frames: ["translateX(0)", "translateX(-6%)", "translateX(6%)", "translateX(-4%)", "translateX(3%)", "translateX(0)"]
+  },
+  pluto: {
+    text: "Still a planet in my heart.",
+    frames: ["rotate(0deg)", "rotate(-12deg)", "rotate(11deg)", "rotate(-6deg)", "rotate(0deg)"]
+  },
+  home: {
+    text: "Welcome home, invader.",
+    frames: ["translateY(0)", "translateY(-17%)", "translateY(2%)", "translateY(-8%)", "translateY(0)"]
+  },
+  seal: { text: "Scan complete. Clearance granted." }
+};
+
+back.querySelectorAll("[data-world]").forEach(button => {
+  const world = button.dataset.world;
+  const impression = impressions[world];
+  button.addEventListener("click", () => {
+    clearTimeout(captionTimer);
+    caption.textContent = impression.text;
+    captionTimer = setTimeout(() => { caption.textContent = returnAddress; }, 3200);
+    if (!moving) return;
+
+    clearStampAnimations();
+    if (world === "seal") {
+      const foil = button.querySelector(".foil");
+      stampAnimations.push(
+        foil.animate({ transform: ["rotate(0deg)", "rotate(360deg)"] }, { duration: 990, easing: "ease-in-out" }),
+        button.animate({ transform: ["scale(1)", "scale(1.09)", "scale(1)"] }, 660)
+      );
+      sky.jump();
+    } else {
+      const stamp = button.querySelector("svg");
+      stampAnimations.push(stamp.animate({ transform: impression.frames }, {
+        duration: world === "mars" ? 380 : 550,
+        easing: "ease-out"
+      }));
+    }
+  });
 });

@@ -7,6 +7,30 @@
     </g>
     <path fill="currentColor" d="M46 0l1.2 4.2L52 6l-4.8 1.4L46 12l-1.4-4.6L40 6l4.6-1.8Z"/>
   </symbol>
+  <symbol id="turn" viewBox="0 0 24 24">
+    <path d="M3 10V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M16 21l-3-3 3-3M13 18c6 0 9-1 9-3.5 0-1.3-1-2.1-3-2.7M8 18c-4-.4-6-1.6-6-3.5 0-1.3 1-2.1 3-2.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <defs>
+    <path id="burst" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z" fill="currentColor"/>
+    <pattern id="lines" width="36" height="26" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)">
+      <path d="M0 0H36V26H0Z" stroke="#6b3688" fill="none" stroke-width=".7"/>
+    </pattern>
+    <filter id="stamp-ink" color-interpolation-filters="sRGB" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence baseFrequency=".44" type="fractalNoise" numOctaves="3" seed="32" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.5 0 0 0 -1.1" result="wear"/>
+      <feComposite in="SourceGraphic" in2="wear" operator="in"/>
+    </filter>
+  </defs>
+  <symbol id="card-map" viewBox="0 0 1000 600">
+    <rect x="0" y="100" width="1000" height="394" fill="url(#lines)" opacity=".15"/>
+    <g class="orbits" stroke="#69338b" stroke-width=".95" opacity=".23" fill="none"></g>
+    <g stroke="#56337e" stroke-width="1.6" opacity=".48" fill="none" stroke-linecap="round">
+      <path d="M27 154v-27h28m890 0h28v27M27 444v27h28m890 0h28v-27"/>
+      <path d="M271 174c118 39 96 188 238 180s130-216 203-216S897 263 893 395" stroke-width="2.4" stroke-dasharray="6 9"/>
+      <circle cx="275" cy="176" r="6"/><circle cx="894" cy="394" r="7"/>
+    </g>
+    <g color="#7a468f"><use href="#burst" x="303" y="296"/><use href="#burst" x="718" y="306"/><use href="#burst" x="65" y="173"/><use href="#burst" x="942" y="420"/></g>
+  </symbol>
 </svg>
 
 <svg class="saucer" viewBox="0 0 92 56" aria-hidden="true">

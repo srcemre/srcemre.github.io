@@ -91,6 +91,11 @@ img, svg { display: block; }
   transition: transform .4s ease-out;
 }
 .stage.tracking .tilt { transition-duration: .14s; }
+.card {
+  transform: rotateY(0deg);
+  transition: transform .78s cubic-bezier(.27,.65,.2,1);
+}
+.flipped .card { transform: rotateY(180deg); }
 .stage:has(:focus-visible) .drift { animation-play-state: paused; }
 @media (hover: hover) {
   .stage:hover .drift { animation-play-state: paused; }
@@ -106,9 +111,20 @@ img, svg { display: block; }
     radial-gradient(ellipse at 6% 8%, #fff7f955, transparent 62%),
     linear-gradient(118deg, #ff8cfa44, transparent 25%, #fff7 39%, #fff0 54%, #ff86db40 72%, #96e4ff99),
     var(--paper);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(.1cqw);
   box-shadow: 0 .5cqw #a775e5, 0 .85cqw #65398c, 0 2cqw 7cqw #0008,
               0 0 2.4cqw #ec6fffcc, 0 0 6cqw #8bbdff70, 0 0 15cqw #b121ff66;
 }
+.passport-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.front .passport-map { opacity: .72; }
 .face::after {
   content: "";
   position: absolute;
@@ -215,7 +231,7 @@ img, svg { display: block; }
   color: var(--sun);
   box-shadow: .36cqw .5cqw 0 #30124936;
 }
-.portrait:focus-visible { outline-color: var(--ink); }
+.portrait:focus-visible, .flip:focus-visible { outline-color: var(--ink); }
 .avatar { display: block; position: relative; }
 .avatar img, .signature img { width: 100%; height: auto; }
 .wink { position: absolute; inset: 0; width: 100%; opacity: 0; }
@@ -310,7 +326,7 @@ small {
   background: #ffffff2b;
   gap: 2.65cqw;
 }
-.rail a {
+.rail a, .flip {
   display: flex;
   align-items: center;
   gap: 1cqw;
@@ -321,6 +337,126 @@ small {
   height: 100%;
   gap: 1.35cqw;
   white-space: nowrap;
+}
+.flip {
+  position: relative;
+  margin-left: auto;
+  height: 7.5cqw;
+  padding: 0 2.8cqw;
+  border-radius: 1.65cqw;
+  background: var(--ink);
+  color: white;
+  gap: 1.4cqw;
+  transition: background .18s;
+}
+.flip::before { content: ""; position: absolute; inset: -2cqw -1.4cqw; }
+.flip:hover { background: #49226b; }
+.flip svg { width: 3.6cqw; height: 3.6cqw; color: var(--sun); }
+
+/* Passport reverse */
+.back {
+  transform: rotateY(180deg) translateZ(.1cqw);
+  grid-template-rows: 10cqw 1fr 10.3cqw;
+}
+.back::after {
+  background: radial-gradient(ellipse 39% 64% at var(--light-x, 28%) var(--light-y, 27%), #fff6, transparent);
+}
+.runes { margin-left: auto; width: 22cqw; height: 4cqw; color: #e7ccff; }
+.back .rail { grid-row: 3; gap: 1.7cqw; }
+.back .flip { height: 7.1cqw; padding: 0 2.65cqw; }
+.passport-caption {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  white-space: nowrap;
+  font: 700 2.04cqw/1 var(--mono);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.passport-caption svg { width: 4.8cqw; height: 4.8cqw; }
+
+.stamp, .seal { position: absolute; }
+.stamp svg, .seal svg { width: 100%; height: 100%; overflow: visible; }
+.stamp {
+  transform: rotate(var(--turn));
+  transition: transform .23s cubic-bezier(.2,.8,.33,1.5);
+  border-radius: 9%;
+  mix-blend-mode: multiply;
+}
+.stamp text {
+  text-anchor: middle;
+  fill: currentColor;
+  stroke: none;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+}
+.stamp .typed { font-family: var(--mono); font-weight: 700; }
+[data-world="earth"] {
+  left: 6%; top: 19.4%; width: 23%; height: 36%;
+  --turn: -12deg;
+  color: #006c68;
+}
+[data-world="mars"] {
+  left: 69.3%; top: 22.8%; width: 26%; height: 24.5%;
+  --turn: 11deg;
+  color: #b5234d;
+}
+[data-world="pluto"] {
+  left: 4.2%; top: 57.2%; width: 26.8%; height: 20.1%;
+  --turn: 7deg;
+  color: #682782;
+}
+[data-world="home"] {
+  left: 69.8%; top: 51%; width: 24.8%; height: 27.5%;
+  --turn: -9deg;
+  color: #364292;
+}
+
+.seal {
+  left: 32.3%;
+  top: 19.9%;
+  width: 35.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #241742;
+  box-shadow: 0 .42cqw .62cqw #25073e63, 0 0 0 .16cqw #f3ddff, 0 0 0 .4cqw #8567bc58;
+}
+.foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: conic-gradient(from var(--foil-angle, 18deg),
+    #e5fcff, #92c6ff 9%, #ee98f7 17%, #ffdfa8 25%, #fff5b4 31%, #8ef9e4 40%,
+    #94b6ff 50%, #e8a0ff 59%, #ffc1b2 66%, #f6ffb2 74%, #7df7f7 88%, #e5fcff);
+}
+.foil::before, .foil::after { content: ""; position: absolute; }
+.foil::before {
+  inset: 0;
+  background:
+    repeating-conic-gradient(#fff7 0deg, transparent .9deg 2.7deg),
+    repeating-radial-gradient(circle, #43388333 0 .1cqw, transparent .15cqw .42cqw);
+  opacity: .55;
+}
+.foil::after {
+  inset: -90%;
+  background: linear-gradient(110deg, transparent 38%, #fff2 43%, #fff9 50%, #fff2 55%, transparent 63%);
+}
+.flipped .foil::after { animation: shine 6s ease-in-out infinite; }
+@keyframes shine {
+  0%, 12% { transform: translateX(-40%); }
+  60%, 100% { transform: translateX(40%); }
+}
+.seal svg { position: relative; }
+.seal text {
+  fill: currentColor;
+  font: 900 17px "Arial Black", Arial, sans-serif;
+  letter-spacing: 2.8px;
+}
+.seal-stars { transform-origin: 150px 150px; transition: transform .6s; }
+@media (hover: hover) {
+  .stamp:hover { transform: rotate(calc(var(--turn) * .7)) scale(1.055); }
+  .seal:hover .seal-stars { transform: rotate(16deg); }
 }
 
 /* Signals outside the card */
@@ -399,7 +535,7 @@ small {
 }
 
 /* Set at startup from prefers-reduced-motion, and adjustable by the visitor. */
-.paused .space *, .paused .drift::before,
+.paused .space *, .paused .drift::before, .paused .foil::after,
 .paused .face::after, .paused .androsone, .paused .saucer {
   animation: none;
   transition: none;
