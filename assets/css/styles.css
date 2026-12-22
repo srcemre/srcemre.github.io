@@ -578,13 +578,30 @@ small {
 .motion svg { width: 17px; height: 17px; }
 .motion[hidden], .motion .play, .paused .motion .pause { display: none; }
 .paused .motion .play { display: block; }
-.motion { z-index: 4; }
+.sound {
+  position: fixed;
+  right: max(56px, env(safe-area-inset-right) + 44px);
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  color: #c6bcdd;
+  border-radius: 50%;
+}
+.motion, .sound { z-index: 4; }
+.sound svg { width: 19px; margin: auto; }
+.sound:hover { color: white; background: #fff1; }
+.sound .mute, .sound.muted .waves { display: none; }
+.sound.muted .mute { display: block; }
+@media (max-width: 530px) {
+  .sound { top: max(10px, env(safe-area-inset-top)); right: 12px; bottom: auto; }
+}
 @media (max-width: 410px) {
   .site-footer { left: 14px; transform: none; font-size: 10px; }
 }
 @media (max-height: 500px) {
   .site-footer { display: none; }
   .motion { right: 0; bottom: 0; }
+  .sound { right: 44px; bottom: 0; top: auto; }
   .androsone { z-index: 1; width: 23vw; left: 76%; }
   .message { top: calc(100% + 2svh); }
 }

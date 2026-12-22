@@ -1,8 +1,11 @@
 import { createRift, smooth } from "./rift.js";
+import { createPortalSound } from "./portal-sound.js";
 
 export function createConjunction(stage, sky, onArrival) {
   const portal = document.querySelector(".conjunction");
   const button = stage.querySelector(".wolf");
+  const toggle = document.querySelector(".sound");
+  const audio = createPortalSound(toggle);
   const fields = Array.from(stage.querySelectorAll("[data-crossing]"), node => [node, node.textContent]);
   const origin = stage.querySelector(".birthplace");
   const originalLabel = origin.getAttribute("aria-label");
@@ -11,6 +14,7 @@ export function createConjunction(stage, sky, onArrival) {
   let wide, scale, aimX = 0, aimY = 0, panX = 0, panY = 0;
 
   function prepare(flipped) {
+    toggle.hidden = !flipped || !audio.available;
     if (flipped && !document.body.classList.contains("paused")) {
       scene ??= createRift(portal.querySelector("canvas"));
     }
@@ -59,6 +63,7 @@ export function createConjunction(stage, sky, onArrival) {
 
   function skip() {
     if (portal.hidden) return false;
+    audio.stop();
     finish();
     return true;
   }
@@ -106,6 +111,8 @@ export function createConjunction(stage, sky, onArrival) {
     resize();
     start = performance.now();
     frame = requestAnimationFrame(tick);
+    // Audio is optional, including in browsers that restrict Web Audio.
+    try { audio.play(); } catch { toggle.hidden = true; }
   }
 
   portal.addEventListener("click", skip);
