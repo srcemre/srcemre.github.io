@@ -1,11 +1,6 @@
-<!-- ******FOOTER****** -->
 <footer class="site-footer">
-  <div class="footer-inner">
-    <p class="small">© 2025 SRCEMRE - Made with using Jekyll, Css & Coffee 🪐</p>
-  </div>
+  © {{ 'now' | date: '%Y' }} SRCEMRE <span>✦</span> Made with Jekyll, CSS &amp; coffee
 </footer>
-
-<!-- Script dosyaları -->
-<script type="module" src="{{ site.baseurl }}/assets/js/firebase.js"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/scale-card.js"></script>
-<script src="{{ site.baseurl }}/assets/js/starfield.js"></script>
+{% unless site.serving %}
+  <script type="module" src="{{ '/assets/js/firebase.js' | relative_url }}"></script>
+{% endunless %}

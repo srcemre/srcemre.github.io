@@ -1,0 +1,67 @@
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="saturn" viewBox="0 0 56 40">
+    <g transform="rotate(-24 28 20)">
+      <circle cx="28" cy="20" r="15" fill="currentColor"/>
+      <path d="M11 15C-11 20 6 26 28 26S67 20 45 15" fill="none" stroke="var(--ink)" stroke-width="6"/>
+      <path d="M11 15C-11 20 6 26 28 26S67 20 45 15" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </g>
+    <path fill="currentColor" d="M46 0l1.2 4.2L52 6l-4.8 1.4L46 12l-1.4-4.6L40 6l4.6-1.8Z"/>
+  </symbol>
+  <symbol id="turn" viewBox="0 0 24 24">
+    <path d="M3 10V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M16 21l-3-3 3-3M13 18c6 0 9-1 9-3.5 0-1.3-1-2.1-3-2.7M8 18c-4-.4-6-1.6-6-3.5 0-1.3 1-2.1 3-2.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <defs>
+    <path id="burst" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z" fill="currentColor"/>
+    <pattern id="lines" width="36" height="26" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)">
+      <path d="M0 0H36V26H0Z" stroke="#6b3688" fill="none" stroke-width=".7"/>
+    </pattern>
+    <filter id="stamp-ink" color-interpolation-filters="sRGB" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence baseFrequency=".44" type="fractalNoise" numOctaves="3" seed="32" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.5 0 0 0 -1.1" result="wear"/>
+      <feComposite in="SourceGraphic" in2="wear" operator="in"/>
+    </filter>
+  </defs>
+  <symbol id="card-map" viewBox="0 0 1000 600">
+    <rect x="0" y="100" width="1000" height="394" fill="url(#lines)" opacity=".15"/>
+    <g class="orbits" stroke="#69338b" stroke-width=".95" opacity=".23" fill="none"></g>
+    <g stroke="#56337e" stroke-width="1.6" opacity=".48" fill="none" stroke-linecap="round">
+      <path d="M27 154v-27h28m890 0h28v27M27 444v27h28m890 0h28v-27"/>
+      <path d="M271 174c118 39 96 188 238 180s130-216 203-216S897 263 893 395" stroke-width="2.4" stroke-dasharray="6 9"/>
+      <circle cx="275" cy="176" r="6"/><circle cx="894" cy="394" r="7"/>
+    </g>
+    <g color="#7a468f"><use href="#burst" x="303" y="296"/><use href="#burst" x="718" y="306"/><use href="#burst" x="65" y="173"/><use href="#burst" x="942" y="420"/></g>
+  </symbol>
+</svg>
+
+<svg class="saucer" viewBox="0 0 92 56" aria-hidden="true">
+  <path d="M21 29c0-32 50-32 50 0" fill="#77edff" stroke="#251334" stroke-width="3"/>
+  <path d="M35 13q-5 3-6 10" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="46" cy="39" rx="29" ry="11" fill="#ffd058" stroke="#251334" stroke-width="3"/>
+  <ellipse cx="46" cy="33" rx="43" ry="11" fill="#cd9cff" stroke="#251334" stroke-width="3"/>
+  <path d="M15 32h1m13 3h1m15 1h1m15-1h1m13-3h1" stroke="#311645" stroke-width="6" stroke-linecap="round"/>
+</svg>
+
+<svg class="androsone" viewBox="0 0 300 210" aria-hidden="true">
+  <defs>
+    <radialGradient id="atmosphere" cx="27%" cy="20%" r="82%">
+      <stop stop-color="#fff4aa"/>
+      <stop offset=".36" stop-color="#ffadbc"/>
+      <stop offset=".72" stop-color="#c158da"/>
+      <stop offset=".96" stop-color="#411b84"/>
+      <stop offset="1" stop-color="#8d97ff"/>
+    </radialGradient>
+    <clipPath id="globe"><circle cx="150" cy="105" r="81"/></clipPath>
+  </defs>
+  <g transform="rotate(-22 150 105)">
+    <ellipse cx="150" cy="105" rx="142" ry="25" stroke="#b199ff" stroke-width="4" fill="none"/>
+    <circle cx="150" cy="105" r="81" fill="url(#atmosphere)"/>
+    <g clip-path="url(#globe)" fill="none">
+      <path d="M64 44q92 48 170 4M50 68q110 55 189 4M50 117q102 48 187 4" stroke="#ffdaaf" opacity=".29" stroke-width="10"/>
+      <path d="M64 52q86 48 170 4M50 83q110 55 189 4M50 136q102 48 187 4" stroke="#652d89" opacity=".24" stroke-width="4"/>
+    </g>
+    <path d="M8 105a142 25 0 0 0 284 0" stroke="#ffdfa0" stroke-width="6" fill="none"/>
+    <path d="M17 105a133 19 0 0 0 266 0" stroke="#fff6df" stroke-width="2" fill="none"/>
+  </g>
+  <circle cx="45" cy="51" r="12" fill="url(#atmosphere)"/>
+  <circle cx="261" cy="132" r="6" fill="#ffdb9e"/>
+</svg>
