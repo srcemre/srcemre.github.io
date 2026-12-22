@@ -29,6 +29,30 @@
     </svg>
   </button>
 
+  <button class="stamp wolf" type="button" aria-label="The Continent, Kaer Morhen. Open the Conjunction of the Spheres">
+    <svg viewBox="0 0 240 240" filter="url(#stamp-ink)" aria-hidden="true">
+      <defs>
+        <path id="continent-arc" d="M37 120a83 83 0 0 1 166 0"/>
+        <path id="keep-arc" d="M19 120a101 101 0 0 0 202 0"/>
+      </defs>
+      <g fill="none" stroke="currentColor">
+        <circle cx="120" cy="120" r="114" stroke-width="7"/>
+        <circle cx="120" cy="120" r="106" stroke-width="2.5"/>
+        <circle cx="120" cy="120" r="75" stroke-width="3"/>
+        <circle cx="120" cy="120" r="69" stroke-width="2" stroke-dasharray="1 5"/>
+      </g>
+      <text font-size="23" letter-spacing="1"><textPath href="#continent-arc" startOffset="50%">THE CONTINENT</textPath></text>
+      <text font-size="22" letter-spacing="2"><textPath href="#keep-arc" startOffset="50%">KAER MORHEN</textPath></text>
+      <use href="#burst" x="30" y="132"/><use href="#burst" x="210" y="132"/>
+      <!-- A howling wolf and a waning moon cut into the same plate. -->
+      <g fill="currentColor" fill-rule="evenodd">
+        <path d="M111 58a37 37 0 0 0-41 54l9-7a34 34 0 0 1 32-47Z"/>
+        <path d="m67 151 20-32-6-25 23 8 9-9 17-4 24-20 10 9-12 21-11 10 20-11-7 14-22 14 8 16-10-3 13 28-21-12 4 26-26-17-13 4 4-18-17 8 8-16Zm49-44 13-8-4 8Zm-23 23 9-10-1-9-10-7 5 16Zm15 18 9-24-15 19 7 16Z"/>
+      </g>
+      <use href="#burst" x="172" y="130"/>
+    </svg>
+  </button>
+
   <button class="stamp" type="button" aria-label="Mars. Access denied." data-world="mars">
     <svg viewBox="0 0 260 148" filter="url(#stamp-ink)" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-linejoin="round">
@@ -115,6 +139,6 @@
       <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 25 36 7 23 37 19 24Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M19 24 36 7M4 36l7-7m-1 11 6-6" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>
       <span role="status">If found, please return to Androsone-7.</span>
     </div>
-    <button class="flip" type="button"><svg aria-hidden="true"><use href="#turn"/></svg>Flip back</button>
+    <button class="flip" type="button"><svg aria-hidden="true"><use href="#turn"/></svg><span data-crossing="Reveal ID">Flip back</span></button>
   </footer>
 </article>

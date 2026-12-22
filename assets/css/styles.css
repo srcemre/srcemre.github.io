@@ -439,9 +439,16 @@ small {
 }
 .stamp .typed { font-family: var(--mono); font-weight: 700; }
 [data-world="earth"] {
-  left: 6%; top: 19.4%; width: 23%; height: 36%;
+  left: 2.1%; top: 24%; width: 19.8%; height: 31.8%;
   --turn: -12deg;
   color: #006c68;
+  border-radius: 50%;
+}
+.wolf {
+  left: 18%; top: 18%; width: 16%; aspect-ratio: 1;
+  --turn: 11deg;
+  color: #203143;
+  border-radius: 50%;
 }
 [data-world="mars"] {
   left: 69.3%; top: 22.8%; width: 26%; height: 24.5%;
@@ -571,6 +578,7 @@ small {
 .motion svg { width: 17px; height: 17px; }
 .motion[hidden], .motion .play, .paused .motion .pause { display: none; }
 .paused .motion .play { display: block; }
+.motion { z-index: 4; }
 @media (max-width: 410px) {
   .site-footer { left: 14px; transform: none; font-size: 10px; }
 }
@@ -580,6 +588,106 @@ small {
   .androsone { z-index: 1; width: 23vw; left: 76%; }
   .message { top: calc(100% + 2svh); }
 }
+
+/* The canvas lies between the sky and the passport, never over the card. */
+.conjunction {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: default;
+}
+.conjunction:focus-visible { outline: none; }
+.conjunction canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.conjunction span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: max(7%, 34px);
+  color: #fff7d8;
+  font: 500 clamp(11px, 2.7vmin, 27px) Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  text-shadow: 0 1px 4px #000, 0 2px 14px #00110f, 0 0 24px #83ffdd80;
+  opacity: var(--title, 0);
+}
+.conjunction span::before {
+  content: "";
+  display: block;
+  width: min(34vw, 260px);
+  height: 8px;
+  margin: 0 auto 1.3vmin;
+  background:
+    linear-gradient(45deg, transparent 25%, #fff7d8 26% 74%, transparent 75%) center/6px 6px no-repeat,
+    linear-gradient(90deg, transparent, #fff7d8 44%, transparent 45% 55%, #fff7d8 56%, transparent) center/100% 1px no-repeat;
+}
+@media (min-aspect-ratio: 11/10) {
+  .conjunction span { width: 47%; bottom: 12%; font-size: min(1.7vw, 2.6vh); letter-spacing: .12em; }
+}
+@media (max-aspect-ratio: 11/10) and (min-aspect-ratio: 4/5) {
+  .conjunction span { bottom: 4%; }
+}
+.crossing .space { z-index: 2; pointer-events: none; }
+.crossing .site-footer { visibility: hidden; }
+body.crossing::after {
+  animation: interference .26s 2.56s, interference .26s 6.44s;
+}
+@keyframes interference {
+  30% { transform: translateY(1px) scaleY(1.025); background-size: 100% 7px; }
+  65% { transform: translateY(-1px) scaleY(1.012); background-size: 100% 5px; }
+}
+.crossing .stage {
+  transform: var(--camera);
+}
+.crossing .back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 0 0, #91ffccad, #43f0c52b 46%, transparent 70%);
+  box-shadow: inset .6cqw .38cqw 1.8cqw #b4ffdf;
+  opacity: var(--spill, 0);
+  pointer-events: none;
+}
+.crossing .wolf { color: #016c5e; }
+.crossing .wolf svg { animation: hum .16s ease-in-out infinite alternate; }
+.crossing .seal { animation: awaken 1.8s ease-in forwards; }
+.crossing .foil::after { animation-duration: 1s; }
+@keyframes hum {
+  from { transform: rotate(-2deg) scale(1.06); }
+  to { transform: rotate(2deg) scale(1.1); }
+}
+@keyframes awaken {
+  80% { transform: rotate(295deg) scale(1.12); box-shadow: 0 0 8cqw #5affd6; }
+  to { transform: rotate(360deg); }
+}
+
+/* Keep the original card proportions when its fields change. */
+.fifth-sign { display: none; }
+.other-side {
+  --ink: #102626;
+  --paper: #c4dfc7;
+  --sun: #ffe396;
+}
+.other-side .face {
+  border-color: #e4ffdb;
+  background:
+    radial-gradient(ellipse at top left, #faf5db, transparent 65%),
+    linear-gradient(117deg, #80c5be, #c9d9bc 49%, #8bbbad 96%);
+  box-shadow: 0 .6cqw #44685b, 0 2cqw 7cqw #0008, 0 0 3cqw #61ffe6, 0 0 12cqw #32efaa80;
+}
+.other-side .drift::before { background: radial-gradient(ellipse closest-side, #15c596, transparent); }
+.other-side .passport-map, .other-side .foil { filter: hue-rotate(-100deg); }
+.other-side .details h1 { font-size: 5.35cqw; white-space: nowrap; }
+.other-side .class-tag { font-size: 1.95cqw; letter-spacing: .04em; }
+.other-side .facts { font-size: 1.85cqw; white-space: nowrap; }
+.other-side .birthplace:disabled { color: inherit; cursor: default; opacity: 1; }
+.other-side .fifth-sign { display: list-item; }
+.other-side .avatar img { filter: saturate(.55) sepia(.17); }
+.other-side .wolf { color: #192724; }
 
 /* Set at startup from prefers-reduced-motion, and adjustable by the visitor. */
 .paused .space *, .paused .drift::before, .paused .foil::after,

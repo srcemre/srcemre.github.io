@@ -1,11 +1,12 @@
 import { createStarfield } from "./starfield.js";
+import { createConjunction } from "./conjunction.js";
 
 const sky = createStarfield(document.querySelector("#starfield"));
 const stage = document.querySelector(".stage");
 const front = stage.querySelector(".front");
 const back = stage.querySelector(".back");
 const caption = back.querySelector('[role="status"]');
-const returnAddress = caption.textContent;
+let returnAddress = caption.textContent;
 const motionToggle = document.querySelector(".motion");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let moving;
@@ -13,6 +14,14 @@ let flipped = false;
 let touchStart;
 let captionTimer;
 let stampAnimations = [];
+
+const crossing = createConjunction(stage, sky, () => {
+  returnAddress = "If found, please return to Kaer Morhen.";
+  caption.textContent = "Damn. I hate portals.";
+  clearTimeout(captionTimer);
+  captionTimer = setTimeout(() => { caption.textContent = returnAddress; }, 7200);
+  sky.jump();
+});
 
 function releaseTilt() {
   stage.classList.remove("tracking");
@@ -34,6 +43,8 @@ function setMotion(enabled) {
   clearStampAnimations();
   releaseTilt();
   sky.setMotion(enabled);
+  if (!enabled) crossing.skip();
+  crossing.prepare(flipped);
 }
 
 setMotion(!reducedMotion.matches);
@@ -66,6 +77,7 @@ document.addEventListener("pointerleave", () => sky.aim(0, 0));
 
 function flip(keyboard) {
   flipped = !flipped;
+  crossing.prepare(flipped);
   const next = flipped ? back : front;
   const previous = flipped ? front : back;
   clearTimeout(captionTimer);
@@ -86,7 +98,16 @@ stage.querySelectorAll(".flip").forEach(button => {
   button.addEventListener("click", event => flip(event.detail === 0));
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && flipped) flip(true);
+  if (event.key === "Escape" && !crossing.skip() && flipped) flip(true);
+});
+
+back.querySelector(".wolf").addEventListener("click", () => {
+  clearTimeout(captionTimer);
+  clearStampAnimations();
+  touchStart = null;
+  releaseTilt();
+  caption.textContent = "Medallion’s humming…";
+  crossing.play();
 });
 
 // Leave pinch zoom and vertical gestures to the browser.

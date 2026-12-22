@@ -37,22 +37,26 @@ contacts:
                     <path d="M587 427Q612 391 648 421" stroke="#120d0a" stroke-width="14" stroke-linecap="round" fill="none"/>
                   </svg>
                 </span>
-                <span class="class-tag"><b>✦</b> Invader <b>✦</b></span>
+                <span class="class-tag"><b>✦</b><span data-crossing="Monster Slayer">Invader</span><b>✦</b></span>
               </button>
 
               <div class="details">
-                <h1>Emre Saraç</h1>
-                <p class="occupation">Software Engineer</p>
+                <h1 data-crossing="Emre of Androsone">Emre Saraç</h1>
+                <p class="occupation" data-crossing="Witcher">Software Engineer</p>
                 <ul class="skills" aria-label="Core skills">
-                  <li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Swift</li>
+                  <li data-crossing="Igni">Flutter</li>
+                  <li data-crossing="Aard">Dart</li>
+                  <li data-crossing="Quen">Kotlin</li>
+                  <li data-crossing="Yrden">Swift</li>
+                  <li class="fifth-sign">Axii</li>
                 </ul>
                 <div class="facts">
                   <button class="birthplace" type="button" aria-label="Show birth planet Androsone-7">
-                    <small>Birth planet</small>ANDROSONE-7
+                    <small data-crossing="Origin">Birth planet</small><span data-crossing="THE CONTINENT">ANDROSONE-7</span>
                   </button>
                   <span><small>Sex</small>M</span>
-                  <span><small>Blood</small>λ</span>
-                  <span><small>Rank</small>A+</span>
+                  <span><small>Blood</small><span data-crossing="Mutant">λ</span></span>
+                  <span><small>Rank</small><span data-crossing="Wolf School">A+</span></span>
                 </div>
                 <div class="signature">
                   <img src="{{ '/assets/images/signature.png' | relative_url }}" alt="Alien signature" width="693" height="401">
@@ -85,6 +89,10 @@ contacts:
   </div>
 </main>
 
+<button class="conjunction" type="button" aria-label="Skip the Conjunction of the Spheres" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <span aria-hidden="true">Conjunction of the Spheres</span>
+</button>
 <button class="motion" type="button" aria-label="Pause motion" hidden>
   <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
   <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8Z" fill="currentColor"/></svg>
