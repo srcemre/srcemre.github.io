@@ -47,3 +47,29 @@ window.addEventListener("pointermove", event => {
   sky.aim(2 * event.clientX / innerWidth - 1, 2 * event.clientY / innerHeight - 1);
 });
 document.addEventListener("pointerleave", () => sky.aim(0, 0));
+
+// Repeated taps restart the same effect, including its dismissal timer.
+function reveal(button, target, className, duration) {
+  let timer;
+  button.addEventListener("click", () => {
+    clearTimeout(timer);
+    target.classList.add(className);
+    for (const animation of target.getAnimations()) {
+      if (animation.animationName === "flight") animation.currentTime = 0;
+    }
+    timer = setTimeout(() => target.classList.remove(className), duration);
+  });
+}
+
+const portrait = stage.querySelector(".portrait");
+reveal(portrait, portrait, "winking", 520);
+reveal(stage.querySelector(".serial"), document.querySelector(".saucer"), "visible", 3000);
+reveal(stage.querySelector(".birthplace"), document.querySelector(".androsone"), "visible", 5000);
+
+const message = stage.querySelector(".message");
+let expiryTimer;
+stage.querySelector(".expiry").addEventListener("click", () => {
+  clearTimeout(expiryTimer);
+  message.textContent = "Still valid in this timeline.";
+  expiryTimer = setTimeout(() => { message.textContent = ""; }, 3200);
+});
