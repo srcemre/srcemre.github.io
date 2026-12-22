@@ -1,3 +1,5 @@
+import { createDeck, climber } from "./escape.js";
+
 const tau = 2 * Math.PI;
 export function smooth(a, b, value) {
   const x = Math.max(0, Math.min(1, (value - a) / (b - a)));
@@ -207,6 +209,12 @@ export function createRift(canvas) {
   const green = texture("verdant-sphere");
   const photo = texture("witcher-trail");
   const cloud = nebula();
+  let deck;
+  function prepare() {
+    if (photo.naturalWidth && !deck) deck = createDeck(photo);
+  }
+  photo.addEventListener("load", prepare, { once: true });
+  prepare();
   const particles = Array.from({ length: 235 }, () => ({
     x: Math.random(), y: Math.random(), z: Math.random()
   }));
@@ -337,6 +345,8 @@ export function createRift(canvas) {
       ctx.stroke();
     }
     ctx.restore();
+    if (deck) deck(ctx, time, cx, width, height, wide);
+    climber(ctx, time, edge(-.08, 1, size, opening, time), size, cx * 2, height);
     ctx.restore();
   }
 
