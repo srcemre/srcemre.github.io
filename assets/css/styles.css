@@ -77,8 +77,25 @@ img, svg { display: block; }
   position: absolute;
   inset: 0;
 }
+.drift {
+  perspective: 165cqw;
+  animation: drift 6s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(-1cqw); }
+  50% { transform: translateY(1cqw); }
+}
+.tilt, .card { transform-style: preserve-3d; }
+.tilt {
+  transform: rotateZ(-1.8deg) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform .4s ease-out;
+}
+.stage.tracking .tilt { transition-duration: .14s; }
+.stage:has(:focus-visible) .drift { animation-play-state: paused; }
+@media (hover: hover) {
+  .stage:hover .drift { animation-play-state: paused; }
+}
 
-.tilt { transform: rotateZ(-1.8deg); }
 .face {
   display: grid;
   grid-template-rows: 10cqw 1fr 11.6cqw;
@@ -91,6 +108,36 @@ img, svg { display: block; }
     var(--paper);
   box-shadow: 0 .5cqw #a775e5, 0 .85cqw #65398c, 0 2cqw 7cqw #0008,
               0 0 2.4cqw #ec6fffcc, 0 0 6cqw #8bbdff70, 0 0 15cqw #b121ff66;
+}
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .32s;
+}
+.front::after {
+  background:
+    radial-gradient(ellipse 48% 65% at var(--light-x) var(--light-y), #fff8, transparent 85%),
+    linear-gradient(116deg, transparent 28%, #66ebff38 39%, #fffdc566 48%, #f8aeff38 57%, transparent 68%);
+  background-size: 100% 100%, 220% 100%;
+  background-position: center, calc(100% - var(--light-x, 50%)) center;
+}
+.tracking .face::after { opacity: .5; }
+/* The ambient light stays visible behind the card when it turns edge-on. */
+.drift::before {
+  content: "";
+  position: absolute;
+  inset: -45% -28%;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side,
+    #a338ff70 20%, #c438ff75 48%, #b334ff40 68%, #a532ed00 100%);
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: .38; }
+  to { opacity: .9; }
 }
 
 /* Printed header */
@@ -263,7 +310,7 @@ small {
   white-space: nowrap;
 }
 
-.site-footer {
+.site-footer, .motion {
   position: fixed;
   bottom: max(10px, env(safe-area-inset-bottom));
   color: #c6bcdd;
@@ -276,9 +323,33 @@ small {
   letter-spacing: .025em;
 }
 .site-footer span { color: #e3a5ff; margin: 0 .35em; }
+.motion {
+  right: max(12px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.motion:hover { background: #fff1; color: white; }
+.motion svg { width: 17px; height: 17px; }
+.motion[hidden], .motion .play, .paused .motion .pause { display: none; }
+.paused .motion .play { display: block; }
 @media (max-width: 410px) {
   .site-footer { left: 14px; transform: none; font-size: 10px; }
 }
 @media (max-height: 500px) {
   .site-footer { display: none; }
+  .motion { right: 0; bottom: 0; }
+}
+
+/* Set at startup from prefers-reduced-motion, and adjustable by the visitor. */
+.paused .space *, .paused .drift::before,
+.paused .face::after {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.motion-enabled) .drift,
+  body:not(.motion-enabled) .drift::before { animation: none; }
 }
