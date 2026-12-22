@@ -338,6 +338,53 @@ small {
   gap: 1.35cqw;
   white-space: nowrap;
 }
+.separator {
+  width: 1.95cqw;
+  height: 1.95cqw;
+  flex: none;
+}
+.social-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  font-size: 3.25cqw;
+  color: var(--ink);
+}
+.social-icon::before {
+  content: var(--fa);
+  font: var(--fa-font-brands);
+}
+.social-orbit {
+  position: absolute;
+  inset: 12% -30%;
+  border: max(1px, .16cqw) solid #6c248d;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s;
+}
+.social-orbit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: .8cqw;
+  height: .8cqw;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 .38cqw #fff, 0 0 1cqw #ac00ff;
+  offset-path: ellipse(50% 50% at 50% 50%);
+}
+.rail a:is(:hover, :focus-visible, :active) .social-orbit { opacity: 1; }
+.motion-enabled .rail a:is(:hover, :focus-visible, :active) .social-orbit::after {
+  animation: orbit-light 1.6s linear infinite;
+}
+@keyframes orbit-light {
+  to { offset-distance: 100%; }
+}
 .flip {
   position: relative;
   margin-left: auto;

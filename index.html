@@ -64,8 +64,14 @@ contacts:
             <nav class="rail" aria-label="Social profiles">
               {% for contact in page.contacts %}
                 <a href="{{ contact.url }}" target="_blank" rel="noopener">
+                  <span class="social-icon fa-{{ contact.name | downcase }}" aria-hidden="true">
+                    <span class="social-orbit"></span>
+                  </span>
                   {{ contact.name }}
                 </a>
+                {% unless forloop.last %}
+                  <svg class="separator" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#burst"/></svg>
+                {% endunless %}
               {% endfor %}
               <button type="button" class="flip"><svg aria-hidden="true"><use href="#turn"/></svg>Flip card</button>
             </nav>
