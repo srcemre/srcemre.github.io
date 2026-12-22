@@ -1,14 +1,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emre Saraç | Galactic Business Card 🪐</title>
+  <title>Emre Saraç | {{ page.title | default: 'Galactic Business Card' | escape }} 🪐</title>
   <meta name="author" content="Emre Saraç">
   <meta name="description" content="Emre Saraç — Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Emre Saraç | Galactic Business Card">
+  <meta property="og:title" content="Emre Saraç | {{ page.title | default: 'Galactic Business Card' | escape }}">
   <meta property="og:description" content="Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
   <meta property="og:image" content="https://emresarac.com.tr/assets/images/preview.png">
-  <meta property="og:url" content="https://emresarac.com.tr/">
+  <meta property="og:url" content="https://emresarac.com.tr{{ page.url | relative_url }}">
   <meta property="og:site_name" content="Emre Saraç">
   <meta property="og:locale" content="en_US">
   <link rel="icon" type="image/png" href="{{ '/assets/images/web-favicon.png' | relative_url }}">

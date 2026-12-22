@@ -1,0 +1,93 @@
+---
+layout: default
+contacts:
+  - name: Instagram
+    url: https://www.instagram.com/saracemre_
+  - name: GitHub
+    url: https://github.com/srcemre
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/saracemre
+---
+
+{% include orbit-art.html %}
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<main class="space">
+  <div class="stage{% if page.url == '/projects/' %} projects-open{% endif %}">
+    <div class="drift">
+      <div class="tilt"{% if page.url == '/projects/' %} inert{% endif %}>
+        <div class="card">
+          <article class="face front" aria-label="Galactic business card">
+            <svg class="passport-map" aria-hidden="true"><use href="#card-map"/></svg>
+            <header class="mast">
+              <svg class="logo" aria-hidden="true"><use href="#saturn"/></svg>
+              <div class="heading">Galactic <span>Business Card</span></div>
+              <button class="serial" type="button" aria-label="License 0xC0FFEE, summon a UFO">
+                <span class="license-number">0xC0FFEE</span>
+                <span class="registration">Reg No. UUID-A42-H2G2</span>
+              </button>
+            </header>
+
+            <div class="profile">
+              <button class="portrait" type="button" aria-label="Make Emre wink">
+                <span class="avatar">
+                  <img src="{{ '/assets/images/avatar/avatar.webp' | relative_url }}" alt="Emre with alien antennae" width="1024" height="1024">
+                  <svg class="wink" viewBox="0 0 1024 1024" aria-hidden="true">
+                    <ellipse cx="618" cy="419" rx="44" ry="36" fill="#f8af7d"/>
+                    <path d="M587 427Q612 391 648 421" stroke="#120d0a" stroke-width="14" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </span>
+                <span class="class-tag"><b>✦</b> Invader <b>✦</b></span>
+              </button>
+
+              <div class="details">
+                <h1>Emre Saraç</h1>
+                <p class="occupation">Software Engineer</p>
+                <ul class="skills" aria-label="Core skills">
+                  <li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Swift</li>
+                </ul>
+                <div class="facts">
+                  <button class="birthplace" type="button" aria-label="Show birth planet Androsone-7">
+                    <small>Birth planet</small>ANDROSONE-7
+                  </button>
+                  <span><small>Sex</small>M</span>
+                  <span><small>Blood</small>λ</span>
+                  <span><small>Rank</small>A+</span>
+                </div>
+                <div class="signature">
+                  <img src="{{ '/assets/images/signature.png' | relative_url }}" alt="Alien signature" width="693" height="401">
+                  <button type="button" class="expiry"><small>Expires</small> U-4231-Δ-42</button>
+                </div>
+              </div>
+            </div>
+
+            <nav class="rail" aria-label="Social profiles">
+              {% for contact in layout.contacts %}
+                <a href="{{ contact.url }}" target="_blank" rel="noopener">
+                  <span class="social-icon fa-{{ contact.name | downcase }}" aria-hidden="true">
+                    <span class="social-orbit"></span>
+                  </span>
+                  {{ contact.name }}
+                </a>
+                {% unless forloop.last %}
+                  <svg class="separator" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#burst"/></svg>
+                {% endunless %}
+              {% endfor %}
+              <button type="button" class="flip"><svg aria-hidden="true"><use href="#turn"/></svg>Flip card</button>
+            </nav>
+          </article>
+
+          {% include passport.html %}
+        </div>
+      </div>
+      {% include projects.html %}
+    </div>
+    <p class="message" role="status"></p>
+  </div>
+</main>
+
+<button class="motion" type="button" aria-label="Pause motion" hidden>
+  <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8Z" fill="currentColor"/></svg>
+</button>
+<script type="module" src="{{ '/assets/js/card.js' | relative_url }}"></script>

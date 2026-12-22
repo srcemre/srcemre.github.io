@@ -4,7 +4,7 @@
   --paper: #d8b4ff;
   --sun: #ffe885;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --card-width: min(650px, 92vw, 130svh);
+  --card-width: min(650px, 89vw, 110svh);
 }
 
 * { box-sizing: border-box; }
@@ -87,18 +87,126 @@ img, svg { display: block; }
 }
 .tilt, .card { transform-style: preserve-3d; }
 .tilt {
-  transform: rotateZ(-1.8deg) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
-  transition: transform .4s ease-out;
+  z-index: 2;
+  transform: rotateZ(-6.5deg) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform .4s ease-out, translate .4s ease-out;
 }
-.stage.tracking .tilt { transition-duration: .14s; }
+.tracking .tilt, .tracking .project-sheet { transition-duration: .14s, .4s; }
 .card {
   transform: rotateY(0deg);
   transition: transform .78s cubic-bezier(.27,.65,.2,1);
 }
 .flipped .card { transform: rotateY(180deg); }
-.stage:has(:focus-visible) .drift { animation-play-state: paused; }
+.stage:has(:focus-visible) .drift, .stage:has(.pulling) .drift { animation-play-state: paused; }
 @media (hover: hover) {
-  .stage:hover .drift { animation-play-state: paused; }
+  .stage:has(.tilt:hover) .drift { animation-play-state: paused; }
+}
+
+/* The loose sheet follows the same drift, with a shallower tilt. */
+.project-sheet {
+  --stock: #fff0bf;
+  --drop: 7cqw;
+  position: absolute;
+  z-index: 1;
+  left: 3%;
+  bottom: 0;
+  width: 95%;
+  height: 89%;
+  border-radius: 1.1cqw;
+  background:
+    linear-gradient(90deg, transparent 7%, #cf625f66 7% 7.28%, transparent 7.28%),
+    repeating-linear-gradient(0deg, transparent 0 3cqw, #44286025 3cqw 3.12cqw),
+    linear-gradient(118deg, #fff6, transparent 57%, #fff3), var(--stock);
+  color: #392634;
+  box-shadow: 0 .35cqw #967767, 0 1.2cqw 2cqw #13042666;
+  transform: translateY(var(--drop)) rotateZ(var(--slant, 0deg))
+             rotateX(calc(var(--pitch, 0deg) * .7)) rotateY(calc(var(--yaw, 0deg) * .7));
+  transition: transform .4s ease-out, translate .4s ease-out;
+}
+.pull-tab, .project-info { position: absolute; inset: 0; }
+.pull-tab { cursor: grab; }
+.pull-tab span, .return-tab {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  height: 9cqw;
+  padding: 0 3.6cqw 0 4cqw;
+  font-size: 3.7cqw;
+  font-weight: 700;
+  background: linear-gradient(90deg, transparent, var(--stock) 12%);
+  border-bottom-right-radius: 1.1cqw;
+}
+.pull-tab svg, .return-tab svg {
+  width: 5.3cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pull-tab:focus-visible { outline: none; }
+.pull-tab:focus-visible span, .return-tab:focus-visible {
+  outline: .5cqw solid #711475;
+  outline-offset: -.6cqw;
+}
+@media (hover: hover) {
+  .project-sheet:has(.pull-tab:hover) { translate: 2.5% .6cqw; }
+  .return-tab:hover, .source-link:hover { color: #8e2857; }
+}
+.project-sheet.pulling {
+  cursor: grabbing;
+  transition: none;
+}
+.pulling .pull-tab { cursor: grabbing; }
+.projects-open .tilt { translate: -1% -8%; }
+.projects-open .project-sheet {
+  --drop: 4cqw;
+  --slant: -1deg;
+  z-index: 3;
+}
+.project-info, .projects-open .pull-tab { display: none; }
+.projects-open .project-info {
+  display: block;
+  padding: 4cqw 5cqw 0 10cqw;
+}
+.project-info h1 {
+  font: 700 7.6cqw/1.1 "Chakra Petch", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  outline: none;
+}
+.project-seal {
+  position: absolute;
+  top: 3.2cqw;
+  right: 5cqw;
+  width: 17cqw;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: .9cqw double;
+  color: #8a3258;
+  opacity: .8;
+  transform: rotate(14deg);
+}
+.project-seal svg { width: 74%; height: 74%; --ink: var(--stock); }
+.project-info h2 { margin: 5.7cqw 0 1.1cqw; font-size: 4.4cqw; }
+.project-info p { font-size: 3.1cqw; }
+.source-link {
+  display: inline-block;
+  padding: 3cqw 0;
+  font-weight: 700;
+  font-size: 3.2cqw;
+  text-decoration: underline;
+  text-underline-offset: .5cqw;
+}
+@media (max-width: 490px) {
+  .project-sheet { --drop: 8.5cqw; }
+  .pull-tab span, .return-tab { height: 10.5cqw; font-size: 4.3cqw; }
+  .project-info p, .source-link { font-size: 3.65cqw; }
 }
 
 .face {
@@ -538,7 +646,7 @@ small {
 .androsone.visible { opacity: 1; transform: none; }
 .message {
   position: absolute;
-  top: calc(100% + min(7cqw, 4svh));
+  top: calc(100% + 11cqw);
   width: 100%;
   text-align: center;
   font: 500 clamp(12px, 2.3cqw, 15px) var(--mono);
@@ -578,7 +686,10 @@ small {
   .site-footer { display: none; }
   .motion { right: 0; bottom: 0; }
   .androsone { z-index: 1; width: 23vw; left: 76%; }
-  .message { top: calc(100% + 2svh); }
+  .message { top: calc(100% + 10cqw); }
+}
+@media (max-height: 650px) {
+  body:has(.message:not(:empty)) .site-footer { display: none; }
 }
 
 /* Set at startup from prefers-reduced-motion, and adjustable by the visitor. */
