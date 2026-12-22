@@ -1,7 +1,9 @@
 import { createStarfield } from "./starfield.js";
+import { setupWallet } from "./wallet.js";
 
 const sky = createStarfield(document.querySelector("#starfield"));
 const stage = document.querySelector(".stage");
+const message = stage.querySelector(".message");
 const front = stage.querySelector(".front");
 const back = stage.querySelector(".back");
 const caption = back.querySelector('[role="status"]');
@@ -13,6 +15,13 @@ let flipped = false;
 let touchStart;
 let captionTimer;
 let stampAnimations = [];
+
+const wallet = setupWallet(stage, () => {
+  touchStart = null;
+  message.textContent = "";
+  releaseTilt();
+  sky.jump();
+});
 
 function releaseTilt() {
   stage.classList.remove("tracking");
@@ -31,6 +40,7 @@ function setMotion(enabled) {
   document.body.classList.toggle("paused", !enabled);
   document.body.classList.toggle("motion-enabled", enabled);
   motionToggle.setAttribute("aria-label", enabled ? "Pause motion" : "Play motion");
+  if (!enabled) wallet.stopMotion();
   clearStampAnimations();
   releaseTilt();
   sky.setMotion(enabled);
@@ -86,11 +96,13 @@ stage.querySelectorAll(".flip").forEach(button => {
   button.addEventListener("click", event => flip(event.detail === 0));
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && flipped) flip(true);
+  if (event.key !== "Escape") return;
+  if (wallet.open) wallet.close();
+  else if (flipped) flip(true);
 });
 
 // Leave pinch zoom and vertical gestures to the browser.
-stage.addEventListener("pointerdown", event => {
+stage.querySelector(".tilt").addEventListener("pointerdown", event => {
   if (event.pointerType !== "touch") return;
   touchStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
   tilt(event);
@@ -129,7 +141,6 @@ reveal(portrait, portrait, "winking", 520);
 reveal(stage.querySelector(".serial"), document.querySelector(".saucer"), "visible", 3000);
 reveal(stage.querySelector(".birthplace"), document.querySelector(".androsone"), "visible", 5000);
 
-const message = stage.querySelector(".message");
 let expiryTimer;
 stage.querySelector(".expiry").addEventListener("click", () => {
   clearTimeout(expiryTimer);
