@@ -12,7 +12,19 @@ body {
   margin: 0;
   font: 500 1rem/1.25 "Space Grotesk", Arial, sans-serif;
 }
+html:has(.space) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 body:has(.space) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   color: var(--ink);
   background:
     radial-gradient(ellipse 55% 65% at 48% 48%, #58209552, transparent),
@@ -59,8 +71,7 @@ img, svg { display: block; }
   display: grid;
   place-items: center;
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100%;
   overflow: clip;
 }
 
@@ -69,7 +80,7 @@ img, svg { display: block; }
   width: var(--card-width);
   aspect-ratio: 5 / 3;
   container-type: inline-size;
-  touch-action: pan-y pinch-zoom;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }

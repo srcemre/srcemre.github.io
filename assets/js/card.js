@@ -89,7 +89,11 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && flipped) flip(true);
 });
 
-// Leave pinch zoom and vertical gestures to the browser.
+// Prevent mobile pull-to-refresh and overscroll bounce while keeping taps and card gestures responsive.
+document.addEventListener("touchmove", event => {
+  if (event.cancelable) event.preventDefault();
+}, { passive: false });
+
 stage.addEventListener("pointerdown", event => {
   if (event.pointerType !== "touch") return;
   touchStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;

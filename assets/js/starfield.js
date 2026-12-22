@@ -5,7 +5,7 @@ export function createStarfield(canvas) {
   const colors = ["#fcfaff", "#ffffff", "#c8d5ff", "#f5cfff", "#aff6ff"];
   const stars = [];
   const pointer = { x: 0, y: 0 };
-  let width, height, frame, lastTime;
+  let width = 0, height = 0, scale = 1, frame, lastTime;
   let offsetX = 0;
   let offsetY = 0;
   let elapsed = 0;
@@ -25,10 +25,16 @@ export function createStarfield(canvas) {
     star.sparkle = Math.random() < .026;
   }
 
-  function resize() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    const scale = Math.min(devicePixelRatio || 1, 2);
+  function resize(redraw = true) {
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    const nextScale = Math.min(devicePixelRatio || 1, 2);
+    if (!nextWidth || !nextHeight) return;
+    if (nextWidth === width && nextHeight === height && nextScale === scale && stars.length) return;
+
+    width = nextWidth;
+    height = nextHeight;
+    scale = nextScale;
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -39,7 +45,7 @@ export function createStarfield(canvas) {
       reset(star, true);
       stars.push(star);
     }
-    draw(0);
+    if (redraw) draw(0);
   }
 
   function drawComet() {
@@ -78,6 +84,10 @@ export function createStarfield(canvas) {
   }
 
   function draw(dt) {
+    if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
+      resize(false);
+    }
+    if (!width || !height) return;
     elapsed += dt;
     const boost = Math.min(1, (elapsed - boostTime) / .82);
     const warp = boost < 1 ? Math.sin(boost * Math.PI) ** 2 : 0;
@@ -141,7 +151,12 @@ export function createStarfield(canvas) {
     }
   }
 
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => resize());
+  window.addEventListener("pageshow", () => resize());
+  window.visualViewport?.addEventListener("resize", () => resize());
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => resize()).observe(canvas);
+  }
   document.addEventListener("visibilitychange", schedule);
   resize();
 
