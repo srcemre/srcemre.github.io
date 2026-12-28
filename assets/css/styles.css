@@ -134,6 +134,7 @@ img, svg { display: block; }
   box-shadow: 0 .5cqw #a775e5, 0 .85cqw #65398c, 0 2cqw 7cqw #0008,
               0 0 2.4cqw #ec6fffcc, 0 0 6cqw #8bbdff70, 0 0 15cqw #b121ff66;
 }
+.face:not([inert]) { z-index: 1; }
 .passport-map {
   position: absolute;
   inset: 0;
@@ -418,18 +419,31 @@ h1, p, .skills { margin: 0; }
 }
 .flip {
   position: relative;
-  margin-left: auto;
+  margin: 0 .2cqw 0 auto;
+  gap: 1.15cqw;
   height: 7.5cqw;
-  padding: 0 2.8cqw;
-  border-radius: 1.65cqw;
-  background: var(--ink);
-  color: white;
-  gap: 1.4cqw;
-  transition: background .18s;
+  white-space: nowrap;
+  transition: color .2s;
 }
-.flip::before { content: ""; position: absolute; inset: -2cqw -1.4cqw; }
-.flip:hover { background: #49226b; }
-.flip svg { width: 3.6cqw; height: 3.6cqw; color: var(--sun); }
+.flip::before { content: ""; position: absolute; inset: -2cqw -3cqw; }
+.flip::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 4.15cqw);
+  width: max(1px, .18cqw);
+  height: 4.3cqw;
+  background: #36164a66;
+  pointer-events: none;
+}
+.flip svg {
+  width: 3.9cqw;
+  height: 3.9cqw;
+  transition: transform .35s;
+}
+@media (hover: hover) {
+  .flip:hover { color: #6e1d86; }
+  .motion-enabled .flip:hover svg { transform: rotate(-13deg); }
+}
 
 /* Passport reverse */
 .back {
@@ -441,7 +455,7 @@ h1, p, .skills { margin: 0; }
 }
 .runes { margin-left: auto; width: 22cqw; height: 4cqw; color: #e7ccff; }
 .back .rail { grid-row: 3; gap: var(--item-gap); }
-.back .flip { height: 7.1cqw; padding: 0 2.65cqw; }
+.back .flip { height: 7.1cqw; }
 .passport-caption {
   display: flex;
   align-items: center;
@@ -543,7 +557,8 @@ h1, p, .skills { margin: 0; }
   .serial::before { width: 16cqw; }
   .heading { font-size: 3.4cqw; }
   .class-tag { font-size: 2.55cqw; letter-spacing: .04em; }
-  .rail a, .flip { font-size: 2.95cqw; gap: 1.2cqw; }
+  .rail a, .flip { font-size: 2.95cqw; }
+  .rail a { gap: 1.2cqw; }
   .skills { --skill-gap: var(--text-gap); font-size: 2.65cqw; }
   .facts { font-size: 2.6cqw; }
   .facts small { font-size: 2.35cqw; letter-spacing: .015em; }
