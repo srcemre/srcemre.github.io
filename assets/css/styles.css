@@ -24,7 +24,6 @@ body:has(.space) {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
   color: var(--ink);
   background:
     radial-gradient(ellipse 55% 65% at 48% 48%, #58209552, transparent),
@@ -80,10 +79,11 @@ img, svg { display: block; }
   width: var(--card-width);
   aspect-ratio: 5 / 3;
   container-type: inline-size;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
+.stage.zoomed { touch-action: auto; }
 .drift, .tilt, .card, .face {
   position: absolute;
   inset: 0;

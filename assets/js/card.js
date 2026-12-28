@@ -54,7 +54,7 @@ reducedMotion.addEventListener("change", event => setMotion(!event.matches));
 // Measure the untransformed stage so that tilting the card never moves
 // the point used to calculate its own tilt.
 function tilt(event) {
-  if (!moving || !event.isPrimary) return;
+  if (!moving || !event.isPrimary || stage.classList.contains("zoomed")) return;
   const bounds = stage.getBoundingClientRect();
   targetX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
   targetY = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
@@ -93,7 +93,7 @@ function updateTilt(now) {
 stage.addEventListener("pointermove", tilt);
 stage.addEventListener("pointerleave", releaseTilt);
 window.addEventListener("pointermove", event => {
-  if (!moving || !event.isPrimary) return;
+  if (!moving || !event.isPrimary || stage.classList.contains("zoomed")) return;
   sky.aim(2 * event.clientX / innerWidth - 1, 2 * event.clientY / innerHeight - 1);
 });
 document.addEventListener("pointerleave", () => sky.aim(0, 0));
@@ -123,14 +123,23 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && flipped) flip(true);
 });
 
-// Prevent mobile pull-to-refresh and overscroll bounce while keeping taps and card gestures responsive.
-document.addEventListener("touchmove", event => {
-  if (event.cancelable) event.preventDefault();
-}, { passive: false });
+// Let the browser pan a zoomed card without turning it over.
+function syncZoom() {
+  const zoomed = window.visualViewport.scale > 1;
+  stage.classList.toggle("zoomed", zoomed);
+  if (zoomed) {
+    touchStart = null;
+    releaseTilt();
+  }
+}
+if (window.visualViewport) {
+  syncZoom();
+  window.visualViewport.addEventListener("resize", syncZoom);
+}
 
 stage.addEventListener("pointerdown", event => {
   if (event.pointerType !== "touch") return;
-  touchStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  touchStart = event.isPrimary && !stage.classList.contains("zoomed") ? { x: event.clientX, y: event.clientY } : null;
   tilt(event);
 });
 stage.addEventListener("pointercancel", () => {
