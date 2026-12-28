@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
-{%- include head.html -%}
-
-<body>
-  <main class="page-content" aria-label="Content" style="color: black;">
-    <div class="wrapper">
-      {{ content }}
-    </div>
-  </main>
-</body>
-
+<html lang="en">
+  {% include head.html %}
+  <body class="lost">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <main>{{ content }}</main>
+    <script type="module">
+      import { createStarfield } from "{{ '/assets/js/starfield.js' | relative_url }}";
+      createStarfield(document.querySelector("#starfield"));
+    </script>
+  </body>
 </html>

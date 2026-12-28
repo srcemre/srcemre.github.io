@@ -24,6 +24,8 @@ body:has(.space) {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
+}
+body:has(.space), .lost {
   color: var(--ink);
   background:
     radial-gradient(ellipse 55% 65% at 48% 48%, #58209552, transparent),
@@ -618,3 +620,44 @@ small {
   body:not(.motion-enabled) .drift,
   body:not(.motion-enabled) .drift::before { animation: none; }
 }
+
+/* Missing pages use the passport's planet in place of the zero. */
+.lost {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  color: #fcf7ff;
+  text-align: center;
+}
+.lost main { position: relative; }
+.lost h1 {
+  font: 500 clamp(.95rem, 2vw, 1.25rem)/1.4 "Space Grotesk", sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.error-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: .28em;
+  font: 900 clamp(3rem, min(20vw, 28svh), 8rem)/1 Orbitron, sans-serif;
+  letter-spacing: 0;
+  color: var(--paper);
+  text-shadow: 0 0 .35em #a338ff66;
+}
+.error-code .androsone {
+  position: static;
+  width: 1.55em;
+  margin: 0 -.08em;
+  opacity: 1;
+  transform: none;
+}
+.lost a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .85rem;
+  color: #c6bcdd;
+  font: 500 .85rem/1.4 var(--mono);
+}
+.lost a:is(:hover, :focus-visible) { color: var(--sun); }
