@@ -143,6 +143,20 @@ img, svg { display: block; }
   pointer-events: none;
 }
 .front .passport-map { opacity: .72; }
+/* Align the corner marks to the space between the header and action row. */
+.face::before {
+  content: "";
+  position: absolute;
+  grid-row: 2 / 3;
+  inset: var(--item-gap);
+  pointer-events: none;
+  border: max(1px, .16cqw) solid #56337e59;
+  --corner: linear-gradient(black 0 0);
+  mask: var(--corner) top left, var(--corner) top right,
+        var(--corner) bottom left, var(--corner) bottom right;
+  mask-size: var(--section-gap) var(--section-gap);
+  mask-repeat: no-repeat;
+}
 .face::after {
   content: "";
   position: absolute;
