@@ -197,32 +197,23 @@ img, svg { display: block; }
 }
 .heading span { font-weight: 700; font-size: .72em; letter-spacing: .035em; color: var(--paper); }
 .serial {
-  display: grid;
-  align-content: center;
-  gap: .65cqw;
-  margin-left: auto;
-  height: 100%;
-  text-align: right;
-  color: #f7edff;
-  font: 500 1.73cqw/1 var(--mono);
-}
-.license-number {
   display: flex;
   align-items: center;
   gap: 1.2cqw;
-  font-size: 2.24cqw;
-  font-weight: 700;
+  margin-left: auto;
+  height: 100%;
+  color: #f7edff;
+  font: 700 2.24cqw/1 var(--mono);
   letter-spacing: .09em;
 }
-.license-number::before {
+.serial::before {
   content: "";
-  flex: 1;
-  height: 2.3cqw;
+  width: 15cqw;
+  height: 3.2cqw;
   background: repeating-linear-gradient(to right, currentColor 0 .2cqw, transparent .2cqw .5cqw,
     currentColor .5cqw .8cqw, transparent .8cqw 1cqw, currentColor 1cqw 1.2cqw,
     transparent 1.2cqw 1.5cqw, currentColor 1.5cqw 2.1cqw, transparent 2.1cqw 2.4cqw);
 }
-.registration { text-transform: uppercase; letter-spacing: .08em; }
 .serial:hover { color: var(--sun); }
 
 /* Front */
@@ -539,9 +530,8 @@ small {
 
 /* Keep the landscape proportions on narrow screens. */
 @container (max-width: 480px) {
-  .serial { font-size: 2.35cqw; }
-  .registration { letter-spacing: 0; }
-  .license-number { font-size: 2.8cqw; }
+  .serial { font-size: 2.8cqw; }
+  .serial::before { width: 16cqw; }
   .heading { font-size: 3.4cqw; }
   .class-tag { font-size: 2.55cqw; letter-spacing: .04em; }
   .rail a, .flip { font-size: 2.95cqw; }
