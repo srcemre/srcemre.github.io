@@ -272,6 +272,26 @@ h1, p, .skills { margin: 0; }
   text-transform: uppercase;
   margin-top: .8cqw;
 }
+.occupation.decoding { position: relative; color: transparent; }
+.rune-wave {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+}
+.rune-wave > span::before { content: attr(data-letter); white-space: pre; }
+.rune-wave > span:has(svg) { position: relative; color: transparent; }
+.rune-wave svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  max-width: .6em;
+  height: .9em;
+  overflow: hidden;
+  color: #000;
+}
 .skills {
   display: flex;
   align-items: center;

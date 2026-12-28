@@ -1,9 +1,11 @@
+import { createRuneWave } from "./effects/rune-wave.js";
 import { createStarfield } from "./starfield.js";
 
 const sky = createStarfield(document.querySelector("#starfield"));
 const stage = document.querySelector(".stage");
 const front = stage.querySelector(".front");
 const back = stage.querySelector(".back");
+const runeWave = createRuneWave(front.querySelector(".occupation"));
 const caption = back.querySelector('[role="status"]');
 const returnAddress = caption.textContent;
 const motionToggle = document.querySelector(".motion");
@@ -36,6 +38,11 @@ function clearStampAnimations() {
   stampAnimations = [];
 }
 
+function syncRuneWave() {
+  runeWave.setActive(moving && !flipped && !document.hidden);
+}
+document.addEventListener("visibilitychange", syncRuneWave);
+
 function setMotion(enabled) {
   moving = enabled;
   document.body.classList.toggle("paused", !enabled);
@@ -44,6 +51,7 @@ function setMotion(enabled) {
   clearStampAnimations();
   releaseTilt();
   sky.setMotion(enabled);
+  syncRuneWave();
 }
 
 setMotion(!reducedMotion.matches);
@@ -100,6 +108,7 @@ document.addEventListener("pointerleave", () => sky.aim(0, 0));
 
 function flip(keyboard) {
   flipped = !flipped;
+  syncRuneWave();
   const next = flipped ? back : front;
   const previous = flipped ? front : back;
   clearTimeout(captionTimer);
