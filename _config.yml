@@ -5,7 +5,6 @@ baseurl: ""
 url: "https://emresarac.com.tr"
 github_username: srcemre
 
-google_analytics: G-7WW2625SN6
 paginate: 6
 paginate_path: "/page:num/"
 
