@@ -13,12 +13,22 @@ let flipped = false;
 let touchStart;
 let captionTimer;
 let stampAnimations = [];
+let x = .5, y = .5, targetX = .5, targetY = .5;
+let tiltFrame = null, lastTiltTime;
 
 function releaseTilt() {
   stage.classList.remove("tracking");
+  targetX = targetY = .5;
+  stage.style.removeProperty("--foil-angle");
+  if (moving) {
+    if (x !== .5 || y !== .5) scheduleTilt();
+    return;
+  }
+  cancelAnimationFrame(tiltFrame);
+  tiltFrame = null;
+  x = y = .5;
   stage.style.removeProperty("--pitch");
   stage.style.removeProperty("--yaw");
-  stage.style.removeProperty("--foil-angle");
 }
 
 function clearStampAnimations() {
@@ -46,11 +56,35 @@ reducedMotion.addEventListener("change", event => setMotion(!event.matches));
 function tilt(event) {
   if (!moving || !event.isPrimary) return;
   const bounds = stage.getBoundingClientRect();
-  const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-  const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+  targetX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+  targetY = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
   stage.classList.add("tracking");
+  scheduleTilt();
+}
+
+function scheduleTilt() {
+  if (tiltFrame !== null) return;
+  lastTiltTime = performance.now();
+  tiltFrame = requestAnimationFrame(updateTilt);
+}
+
+function updateTilt(now) {
+  // Smooth once per frame, independent of pointer and display refresh rates.
+  const tracking = stage.classList.contains("tracking");
+  const dt = Math.max(0, now - lastTiltTime);
+  lastTiltTime = now;
+  const ease = 1 - Math.exp(-dt / (tracking ? 45 : 85));
+  x += (targetX - x) * ease;
+  y += (targetY - y) * ease;
+  const settled = Math.max(Math.abs(targetX - x), Math.abs(targetY - y)) < .0005;
+  if (settled) {
+    x = targetX;
+    y = targetY;
+  }
+  tiltFrame = settled ? null : requestAnimationFrame(updateTilt);
   stage.style.setProperty("--pitch", (0.5 - y) * 13 + "deg");
   stage.style.setProperty("--yaw", (x - 0.5) * 16 + "deg");
+  if (!tracking) return;
   stage.style.setProperty("--light-x", x * 100 + "%");
   stage.style.setProperty("--light-y", y * 100 + "%");
   stage.style.setProperty("--foil-angle", 18 + (x - .5) * 170 + (y - .5) * 85 + "deg");

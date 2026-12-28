@@ -99,9 +99,7 @@ img, svg { display: block; }
 .tilt, .card { transform-style: preserve-3d; }
 .tilt {
   transform: rotateZ(-1.8deg) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
-  transition: transform .4s ease-out;
 }
-.stage.tracking .tilt { transition-duration: .14s; }
 .card {
   transform: rotateY(0deg);
   transition: transform .78s cubic-bezier(.27,.65,.2,1);
