@@ -106,7 +106,7 @@ window.addEventListener("pointermove", event => {
 });
 document.addEventListener("pointerleave", () => sky.aim(0, 0));
 
-function flip(keyboard) {
+function flip(method) {
   flipped = !flipped;
   syncRuneWave();
   const next = flipped ? back : front;
@@ -119,17 +119,22 @@ function flip(keyboard) {
   stage.classList.toggle("flipped", flipped);
   next.inert = false;
   next.removeAttribute("aria-hidden");
-  if (keyboard) next.querySelector(".flip").focus({ preventScroll: true });
+  if (method === "keyboard" || method === "escape") {
+    next.querySelector(".flip").focus({ preventScroll: true });
+  }
   previous.inert = true;
   previous.setAttribute("aria-hidden", "true");
   sky.jump();
+  stage.dispatchEvent(new CustomEvent("card:flip", {
+    detail: { method, to: flipped ? "back" : "front" }
+  }));
 }
 
 stage.querySelectorAll(".flip").forEach(button => {
-  button.addEventListener("click", event => flip(event.detail === 0));
+  button.addEventListener("click", event => flip(event.detail === 0 ? "keyboard" : "button"));
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && flipped) flip(true);
+  if (event.key === "Escape" && flipped) flip("escape");
 });
 
 // Let the browser pan a zoomed card without turning it over.
@@ -164,7 +169,7 @@ stage.addEventListener("pointerup", event => {
   const dx = Math.abs(event.clientX - touchStart.x);
   const dy = Math.abs(event.clientY - touchStart.y);
   touchStart = null;
-  if (dx > 50 && dx > 1.5 * dy) flip(false);
+  if (dx > 50 && dx > 1.5 * dy) flip("swipe");
 });
 
 // Repeated taps restart the same effect, including its dismissal timer.

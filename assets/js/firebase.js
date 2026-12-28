@@ -1,11 +1,5 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { observeCard } from "./analytics/card.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 export const firebaseConfig = {
   apiKey: "__FIREBASE_API_KEY__",
   authDomain: "__FIREBASE_AUTH_DOMAIN__",
@@ -16,6 +10,21 @@ export const firebaseConfig = {
   measurementId: "__FIREBASE_MEASUREMENT_ID__"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-getAnalytics(app);
+async function connect() {
+  const [{ initializeApp }, { getAnalytics, isSupported, logEvent }] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/12.5.0/firebase-analytics.js")
+  ]);
+  if (!await isSupported()) return null;
+  const analytics = getAnalytics(initializeApp(firebaseConfig));
+  return (name, params) => logEvent(analytics, name, params);
+}
+
+const { apiKey, appId, projectId } = firebaseConfig;
+if ([apiKey, appId, projectId].every(value => value && !value.startsWith("__FIREBASE_"))) {
+  // Listen immediately so early clicks aren't lost while the SDK downloads.
+  const ready = connect().catch(() => null);
+  observeCard((name, params) => {
+    ready.then(send => send?.(name, params));
+  });
+}
