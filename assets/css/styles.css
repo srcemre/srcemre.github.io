@@ -515,6 +515,25 @@ small {
   .seal:hover .seal-stars { transform: rotate(16deg); }
 }
 
+/* Keep the landscape proportions on narrow screens. */
+@container (max-width: 480px) {
+  .serial { font-size: 2.35cqw; }
+  .registration { letter-spacing: 0; }
+  .license-number { font-size: 2.8cqw; }
+  .heading { font-size: 3.4cqw; }
+  .class-tag { font-size: 2.55cqw; letter-spacing: .04em; }
+  .rail a, .flip { font-size: 2.95cqw; }
+  .skills { font-size: 2.7cqw; gap: 1cqw; }
+  .skills li + li::before { margin-right: 1cqw; }
+  .facts { width: 42cqw; font-size: 2.6cqw; }
+  .facts small { font-size: 2.4cqw; letter-spacing: 0; }
+  .signature { width: 19cqw; }
+  .signature img { width: 82%; }
+  .expiry { font-size: 2.5cqw; }
+  .expiry small { display: block; margin: 0; }
+  .passport-caption { font-size: 2.35cqw; letter-spacing: 0; }
+}
+
 /* Signals outside the card */
 .saucer, .androsone {
   pointer-events: none;
