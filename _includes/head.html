@@ -1,22 +1,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emre Saraç | Galactic Business Card 🪐</title>
-  <meta name="author" content="Emre Saraç">
-  <meta name="description" content="Emre Saraç — Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
+  <title>{{ page.title | default: site.title | escape }}{% unless page.title %} 🪐{% endunless %}</title>
+  <meta name="author" content="{{ site.author | escape }}">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  {% if page.layout == '404' %}
+  <meta name="robots" content="noindex">
+  {% else %}
+  {% assign canonical = page.url | absolute_url %}
+  <link rel="canonical" href="{{ canonical | escape }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Emre Saraç | Galactic Business Card">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
   <meta property="og:description" content="Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
   <meta property="og:image" content="https://emresarac.com.tr/assets/images/preview.png?v=2">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:url" content="https://emresarac.com.tr/">
+  <meta property="og:url" content="{{ canonical | escape }}">
   <meta property="og:site_name" content="Emre Saraç">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emre Saraç | Galactic Business Card">
+  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
   <meta name="twitter:description" content="Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
   <meta name="twitter:image" content="https://emresarac.com.tr/assets/images/preview.png?v=2">
+  {% endif %}
   <link rel="icon" type="image/png" href="{{ '/assets/images/web-favicon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/plugins/font-awesome/css/brands.min.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
