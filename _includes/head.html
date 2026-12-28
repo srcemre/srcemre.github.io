@@ -1,7 +1,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | default: site.title | escape }}{% unless page.title %} 🪐{% endunless %}</title>
+  <title>{{ page.title | default: site.author | escape }}</title>
   <meta name="author" content="{{ site.author | escape }}">
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   {% if page.layout == '404' %}
@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
   <meta name="twitter:image" content="https://emresarac.com.tr/assets/images/preview.png?v=2">
   {% endif %}
-  <link rel="icon" type="image/png" href="{{ '/assets/images/web-favicon.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/images/avatar/favicon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/plugins/font-awesome/css/brands.min.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
