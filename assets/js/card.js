@@ -1,9 +1,11 @@
+import { createRuneWave } from "./effects/rune-wave.js";
 import { createStarfield } from "./starfield.js";
 
 const sky = createStarfield(document.querySelector("#starfield"));
 const stage = document.querySelector(".stage");
 const front = stage.querySelector(".front");
 const back = stage.querySelector(".back");
+const runeWave = createRuneWave(front.querySelector(".occupation"));
 const caption = back.querySelector('[role="status"]');
 const returnAddress = caption.textContent;
 const motionToggle = document.querySelector(".motion");
@@ -13,18 +15,33 @@ let flipped = false;
 let touchStart;
 let captionTimer;
 let stampAnimations = [];
+let x = .5, y = .5, targetX = .5, targetY = .5;
+let tiltFrame = null, lastTiltTime;
 
 function releaseTilt() {
   stage.classList.remove("tracking");
+  targetX = targetY = .5;
+  stage.style.removeProperty("--foil-angle");
+  if (moving) {
+    if (x !== .5 || y !== .5) scheduleTilt();
+    return;
+  }
+  cancelAnimationFrame(tiltFrame);
+  tiltFrame = null;
+  x = y = .5;
   stage.style.removeProperty("--pitch");
   stage.style.removeProperty("--yaw");
-  stage.style.removeProperty("--foil-angle");
 }
 
 function clearStampAnimations() {
   for (const animation of stampAnimations) animation.cancel();
   stampAnimations = [];
 }
+
+function syncRuneWave() {
+  runeWave.setActive(moving && !flipped && !document.hidden);
+}
+document.addEventListener("visibilitychange", syncRuneWave);
 
 function setMotion(enabled) {
   moving = enabled;
@@ -34,6 +51,7 @@ function setMotion(enabled) {
   clearStampAnimations();
   releaseTilt();
   sky.setMotion(enabled);
+  syncRuneWave();
 }
 
 setMotion(!reducedMotion.matches);
@@ -44,13 +62,37 @@ reducedMotion.addEventListener("change", event => setMotion(!event.matches));
 // Measure the untransformed stage so that tilting the card never moves
 // the point used to calculate its own tilt.
 function tilt(event) {
-  if (!moving || !event.isPrimary) return;
+  if (!moving || !event.isPrimary || stage.classList.contains("zoomed")) return;
   const bounds = stage.getBoundingClientRect();
-  const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-  const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+  targetX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+  targetY = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
   stage.classList.add("tracking");
+  scheduleTilt();
+}
+
+function scheduleTilt() {
+  if (tiltFrame !== null) return;
+  lastTiltTime = performance.now();
+  tiltFrame = requestAnimationFrame(updateTilt);
+}
+
+function updateTilt(now) {
+  // Smooth once per frame, independent of pointer and display refresh rates.
+  const tracking = stage.classList.contains("tracking");
+  const dt = Math.max(0, now - lastTiltTime);
+  lastTiltTime = now;
+  const ease = 1 - Math.exp(-dt / (tracking ? 45 : 85));
+  x += (targetX - x) * ease;
+  y += (targetY - y) * ease;
+  const settled = Math.max(Math.abs(targetX - x), Math.abs(targetY - y)) < .0005;
+  if (settled) {
+    x = targetX;
+    y = targetY;
+  }
+  tiltFrame = settled ? null : requestAnimationFrame(updateTilt);
   stage.style.setProperty("--pitch", (0.5 - y) * 13 + "deg");
   stage.style.setProperty("--yaw", (x - 0.5) * 16 + "deg");
+  if (!tracking) return;
   stage.style.setProperty("--light-x", x * 100 + "%");
   stage.style.setProperty("--light-y", y * 100 + "%");
   stage.style.setProperty("--foil-angle", 18 + (x - .5) * 170 + (y - .5) * 85 + "deg");
@@ -59,13 +101,14 @@ function tilt(event) {
 stage.addEventListener("pointermove", tilt);
 stage.addEventListener("pointerleave", releaseTilt);
 window.addEventListener("pointermove", event => {
-  if (!moving || !event.isPrimary) return;
+  if (!moving || !event.isPrimary || stage.classList.contains("zoomed")) return;
   sky.aim(2 * event.clientX / innerWidth - 1, 2 * event.clientY / innerHeight - 1);
 });
 document.addEventListener("pointerleave", () => sky.aim(0, 0));
 
-function flip(keyboard) {
+function flip(method) {
   flipped = !flipped;
+  syncRuneWave();
   const next = flipped ? back : front;
   const previous = flipped ? front : back;
   clearTimeout(captionTimer);
@@ -76,27 +119,41 @@ function flip(keyboard) {
   stage.classList.toggle("flipped", flipped);
   next.inert = false;
   next.removeAttribute("aria-hidden");
-  if (keyboard) next.querySelector(".flip").focus({ preventScroll: true });
+  if (method === "keyboard" || method === "escape") {
+    next.querySelector(".flip").focus({ preventScroll: true });
+  }
   previous.inert = true;
   previous.setAttribute("aria-hidden", "true");
   sky.jump();
+  stage.dispatchEvent(new CustomEvent("card:flip", {
+    detail: { method, to: flipped ? "back" : "front" }
+  }));
 }
 
 stage.querySelectorAll(".flip").forEach(button => {
-  button.addEventListener("click", event => flip(event.detail === 0));
+  button.addEventListener("click", event => flip(event.detail === 0 ? "keyboard" : "button"));
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && flipped) flip(true);
+  if (event.key === "Escape" && flipped) flip("escape");
 });
 
-// Prevent mobile pull-to-refresh and overscroll bounce while keeping taps and card gestures responsive.
-document.addEventListener("touchmove", event => {
-  if (event.cancelable) event.preventDefault();
-}, { passive: false });
+// Let the browser pan a zoomed card without turning it over.
+function syncZoom() {
+  const zoomed = window.visualViewport.scale > 1;
+  stage.classList.toggle("zoomed", zoomed);
+  if (zoomed) {
+    touchStart = null;
+    releaseTilt();
+  }
+}
+if (window.visualViewport) {
+  syncZoom();
+  window.visualViewport.addEventListener("resize", syncZoom);
+}
 
 stage.addEventListener("pointerdown", event => {
   if (event.pointerType !== "touch") return;
-  touchStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  touchStart = event.isPrimary && !stage.classList.contains("zoomed") ? { x: event.clientX, y: event.clientY } : null;
   tilt(event);
 });
 stage.addEventListener("pointercancel", () => {
@@ -112,7 +169,7 @@ stage.addEventListener("pointerup", event => {
   const dx = Math.abs(event.clientX - touchStart.x);
   const dy = Math.abs(event.clientY - touchStart.y);
   touchStart = null;
-  if (dx > 50 && dx > 1.5 * dy) flip(false);
+  if (dx > 50 && dx > 1.5 * dy) flip("swipe");
 });
 
 // Repeated taps restart the same effect, including its dismissal timer.

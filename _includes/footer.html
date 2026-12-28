@@ -1,6 +1,4 @@
-<footer class="site-footer">
-  © {{ 'now' | date: '%Y' }} SRCEMRE <span>✦</span> Made with Jekyll, CSS &amp; coffee
-</footer>
-{% unless site.serving %}
+<footer class="site-footer">© {{ 'now' | date: '%Y' }} SRCEMRE</footer>
+{% if jekyll.environment == 'production' and site.serving != true %}
   <script type="module" src="{{ '/assets/js/firebase.js' | relative_url }}"></script>
-{% endunless %}
+{% endif %}

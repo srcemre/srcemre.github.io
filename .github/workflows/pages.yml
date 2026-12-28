@@ -39,7 +39,7 @@ jobs:
           sed -i "s#__FIREBASE_MEASUREMENT_ID__#${{ secrets.FIREBASE_MEASUREMENT_ID }}#" assets/js/firebase.js
 
       - name: Build with Jekyll
-        run: bundle exec jekyll build -d _site
+        run: JEKYLL_ENV=production bundle exec jekyll build -d _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
