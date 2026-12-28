@@ -586,7 +586,6 @@ small {
   font: 500 11px/44px var(--mono);
   letter-spacing: .025em;
 }
-.site-footer span { color: #e3a5ff; margin: 0 .35em; }
 .motion {
   right: max(12px, env(safe-area-inset-right));
   display: grid;
@@ -599,11 +598,10 @@ small {
 .motion svg { width: 17px; height: 17px; }
 .motion[hidden], .motion .play, .paused .motion .pause { display: none; }
 .paused .motion .play { display: block; }
-@media (max-width: 410px) {
-  .site-footer { left: 14px; transform: none; font-size: 10px; }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1), (max-height: 400px) {
+  .site-footer { display: none; }
 }
 @media (max-height: 500px) {
-  .site-footer { display: none; }
   .motion { right: 0; bottom: 0; }
   .androsone { z-index: 1; width: 23vw; left: 76%; }
   .message { top: calc(100% + 2svh); }
