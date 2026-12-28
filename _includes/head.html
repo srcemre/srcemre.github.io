@@ -1,9 +1,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | default: site.author | escape }}</title>
+  {% assign page_title = page.title | default: site.title | escape %}
+  {% assign page_description = page.description | default: site.description | escape %}
+  <title>{{ page_title }}</title>
   <meta name="author" content="{{ site.author | escape }}">
-  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="description" content="{{ page_description }}">
   {% if page.layout == '404' %}
   <meta name="robots" content="noindex">
   {% else %}
@@ -12,18 +14,18 @@
   {% assign preview_alt = 'Emre Saraç’s galactic business card with his portrait on the front and passport stamps on the back.' %}
   <link rel="canonical" href="{{ canonical | escape }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-  <meta property="og:description" content="Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
   <meta property="og:image" content="{{ preview | escape }}">
   <meta property="og:image:alt" content="{{ preview_alt | escape }}">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:url" content="{{ canonical | escape }}">
-  <meta property="og:site_name" content="Emre Saraç">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
-  <meta name="twitter:description" content="Software Engineer creating intergalactic apps with Flutter, Dart, Kotlin and Swift.">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description }}">
   <meta name="twitter:image" content="{{ preview | escape }}">
   <meta name="twitter:image:alt" content="{{ preview_alt | escape }}">
   {% endif %}
