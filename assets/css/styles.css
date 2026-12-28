@@ -241,7 +241,12 @@ img, svg { display: block; }
   box-shadow: .36cqw .5cqw 0 #30124936;
 }
 .portrait:focus-visible, .flip:focus-visible { outline-color: var(--ink); }
-.avatar { display: block; position: relative; }
+/* Crop the sides of the portrait and its wink overlay together. */
+.avatar {
+  display: block;
+  position: relative;
+  margin-inline: -1.2cqw;
+}
 .avatar img { width: 100%; height: auto; }
 .wink { position: absolute; inset: 0; width: 100%; opacity: 0; }
 .winking .wink { opacity: 1; }
@@ -556,6 +561,7 @@ h1, p, .skills { margin: 0; }
   .serial { font-size: 2.8cqw; }
   .serial::before { width: 16cqw; }
   .heading { font-size: 3.4cqw; }
+  .avatar { margin-inline: -1.65cqw; }
   .class-tag { font-size: 2.55cqw; letter-spacing: .04em; }
   .rail a, .flip { font-size: 2.95cqw; }
   .rail a { gap: 1.2cqw; }
